@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApplyJutsu - LinkedIn Job Application Bot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 3px solid #000000;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        /* Download Box */
+        .download-box {
+            background: #f0f0f0;
+            border: 2px solid #000000;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .download-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: #000000;
+            color: #ffffff;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border: 3px solid #000000;
+            margin: 10px;
+        }
+
+        .download-button:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .version-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Section */
+        .section {
+            margin: 40px 0;
+            border-top: 2px solid #cccccc;
+            padding-top: 30px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 20px 0 10px 0;
+        }
+
+        /* Table for features */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border: 2px solid #000000;
+        }
+
+        th {
+            background: #000000;
+            color: #ffffff;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* List */
+        ul {
+            margin: 15px 0 15px 40px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        ol {
+            margin: 15px 0 15px 40px;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #ffffe0;
+            border: 3px solid #000000;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .warning-box h3 {
+            margin-top: 0;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e6f3ff;
+            border: 2px solid #0066cc;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        /* Requirements Box */
+        .requirements-box {
+            background: #f5f5f5;
+            border: 2px solid #000000;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step-counter;
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            margin: 20px 0;
+            padding-left: 60px;
+            position: relative;
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #000000;
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .steps li strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 3px solid #000000;
+            margin-top: 50px;
+            background: #f0f0f0;
+        }
+
+        footer a {
+            color: #0000ff;
+            text-decoration: underline;
+        }
+
+        footer a:visited {
+            color: #800080;
+        }
+
+        /* Horizontal Rule */
+        hr {
+            border: none;
+            border-top: 2px solid #000000;
+            margin: 30px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .download-button {
+                display: block;
+                margin: 10px 0;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>ApplyJutsu</h1>
+            <p class="tagline">Free LinkedIn Job Application Automation Software</p>
+        </header>
+
+        <!-- Download Section -->
+        <div class="download-box">
+            <h2>Download ApplyJutsu</h2>
+            <a href="https://drive.google.com/file/d/1lXFey6R5OuHyzOS--1jRhGeRCXRwdAAr/view?usp=sharing" 
+               class="download-button" 
+               target="_blank">
+                DOWNLOAD FOR WINDOWS
+            </a>
+            <p class="version-info">
+                Version 1.0 | Windows 10/11 | Released 2026
+            </p>
+        </div>
+
+      
+        <!-- How It Works -->
+        <div class="section">
+            <h2>How It Works</h2>
+            <ol class="steps">
+                <li>
+                    <strong>Download & Install</strong>
+                    <p>Download the installer and run it on your Windows PC. Installation takes less than 2 minutes.</p>
+                </li>
+                <li>
+                    <strong>Configure Settings</strong>
+                    <p>Enter your LinkedIn credentials and set your job search preferences using the intuitive tabbed interface.</p>
+                </li>
+                <li>
+                    <strong>Set Your Filters</strong>
+                    <p>Choose job types, locations, experience levels, salary range, and other filters to match your career goals.</p>
+                </li>
+                <li>
+                    <strong>Run the Bot</strong>
+                    <p>Click the start button and ApplyJutsu will apply to matching jobs automatically. Track progress in real-time.</p>
+                </li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- System Requirements -->
+        <div class="section">
+            <h2>System Requirements</h2>
+            <div class="requirements-box">
+                <ul>
+                    <li>Windows 10 or Windows 11 (64-bit)</li>
+                    <li>Minimum 4GB RAM</li>
+                    <li>Stable internet connection</li>
+                    <li>Active LinkedIn account</li>
+                    <li>Google Chrome browser (automatically installed if needed)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Installation Instructions -->
+        <div class="section">
+            <h2>Installation Instructions</h2>
+            <ol>
+                <li>Click the "DOWNLOAD FOR WINDOWS" button at the top of this page</li>
+                <li>Google Drive will open in a new tab - click the "Download" button</li>
+                <li>Once downloaded, locate the file in your Downloads folder</li>
+                <li>Double-click the installer file to begin installation</li>
+                <li>Follow the on-screen instructions</li>
+                <li>Launch ApplyJutsu from your Start Menu or Desktop shortcut</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- Warning Section -->
+        <div class="warning-box">
+            <h3>⚠ IMPORTANT LEGAL DISCLAIMER</h3>
+            <p><strong>This software is provided for educational purposes only.</strong></p>
+            <p>By downloading and using ApplyJutsu, you acknowledge and agree that:</p>
+            <ul>
+                <li>You will use this software in compliance with LinkedIn's Terms of Service</li>
+                <li>Automated interactions with LinkedIn may violate their Terms of Service</li>
+                <li>Your LinkedIn account could be suspended or terminated</li>
+                <li>The authors are NOT responsible for any consequences including account suspension, data loss, or legal issues</li>
+                <li>You use this software at your own risk</li>
+                <li>This software is provided "as-is" without any warranty</li>
+            </ul>
+            <p><strong>USE RESPONSIBLY AND AT YOUR OWN RISK.</strong></p>
+        </div>
+
+        <!-- Support -->
+        <div class="info-box">
+            <h3>Need Help?</h3>
+            <p>If you encounter any issues or have questions:</p>
+            <ul>
+                <li>Check the documentation included with the software</li>
+                <li>Make sure your LinkedIn credentials are correct</li>
+                <li>Ensure Chrome browser is installed on your system</li>
+                <li>Try running in Dry Run mode first to test the configuration</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>ApplyJutsu</strong> &copy; 2026</p>
+            <p>Licensed under <a href="LICENSE">MIT License</a></p>
+            <p>Made for job seekers worldwide</p>
+        </footer>
+    </div>
+</body>
+</html>
